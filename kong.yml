@@ -1,0 +1,233 @@
+_format_version: "2.1"
+
+services:
+  - name: user-service
+    url: http://userservice:5000
+    routes:
+    - name: user-register
+      paths:
+        - /register
+      strip_path: false
+    - name: user-login
+      paths:
+        - /login
+      strip_path: false
+    - name: user-validate
+      paths:
+        - /validate
+      strip_path: false
+      plugins:
+      - name: jwt
+        config:
+          secret_is_base64: false
+          claims_to_verify:
+            - exp
+          key_claim_name: iss
+          header_names:
+            - authorization
+    - name: user-user_exists
+      paths:
+        - /user_exists
+      strip_path: false
+      plugins:
+      - name: jwt
+        config:
+          secret_is_base64: false
+          claims_to_verify:
+            - exp
+          key_claim_name: iss
+          header_names:
+            - authorization
+
+  - name: presence-service
+    url: http://presenceservice:5001
+    routes:
+      - name: presence-status-get
+        paths:
+          - /status
+        methods:
+          - GET
+        strip_path: false
+        plugins:
+          - name: jwt
+            config:
+              secret_is_base64: false
+              claims_to_verify:
+                - exp
+              key_claim_name: iss
+              header_names:
+                - authorization
+
+      - name: presence-status-set
+        paths:
+          - /status
+        methods:
+          - POST
+        strip_path: false
+        plugins:
+          - name: jwt
+            config:
+              secret_is_base64: false
+              claims_to_verify:
+                - exp
+              key_claim_name: iss
+              header_names:
+                - authorization
+
+      - name: presence-statuses-list
+        paths:
+          - /statuses
+        methods:
+          - GET
+        strip_path: false
+        plugins:
+          - name: jwt
+            config:
+              secret_is_base64: false
+              claims_to_verify:
+                - exp
+              key_claim_name: iss
+              header_names:
+                - authorization
+
+      - name: presence-status-add
+        paths:
+          - /status/add
+        methods:
+          - POST
+        strip_path: false
+        plugins:
+          - name: jwt
+            config:
+              secret_is_base64: false
+              claims_to_verify:
+                - exp
+              key_claim_name: iss
+              header_names:
+                - authorization
+
+  - name: channel-service
+    url: http://channelservice:5002
+    routes:
+      - name: channel-create
+        paths:
+          - /create
+        methods:
+          - POST
+        strip_path: false
+        plugins:
+          - name: jwt
+            config:
+              secret_is_base64: false
+              claims_to_verify:
+                - exp
+              key_claim_name: iss
+              header_names:
+                - authorization
+
+      - name: channel-public-list
+        paths:
+          - /public
+        methods:
+          - GET
+        strip_path: false
+        plugins:
+          - name: jwt
+            config:
+              secret_is_base64: false
+              claims_to_verify:
+                - exp
+              key_claim_name: iss
+              header_names:
+                - authorization
+
+      - name: channel-add-member
+        paths:
+          -  /add_member
+        methods:
+          - POST
+        strip_path: false
+        plugins:
+          - name: jwt
+            config:
+              secret_is_base64: false
+              claims_to_verify:
+                - exp
+              key_claim_name: iss
+              header_names:
+                - authorization
+
+      - name: channel-send-invitation
+        paths:
+          - /invite
+        methods:
+          - POST
+        strip_path: false
+        plugins:
+          - name: jwt
+            config:
+              secret_is_base64: false
+              claims_to_verify:
+                - exp
+              key_claim_name: iss
+              header_names:
+                - authorization
+
+      - name: channel-get-invitations
+        paths:
+          - /invitations
+        methods:
+          - GET
+        strip_path: false
+        plugins:
+          - name: jwt
+            config:
+              secret_is_base64: false
+              claims_to_verify:
+                - exp
+              key_claim_name: iss
+              header_names:
+                - authorization
+
+      - name: channel-accept-invitation
+        paths:
+          - /accept_invitation
+        methods:
+          - POST
+        strip_path: false
+        plugins:
+          - name: jwt
+            config:
+              secret_is_base64: false
+              claims_to_verify:
+                - exp
+              key_claim_name: iss
+              header_names:
+                - authorization
+
+      - name: channel-get-info
+        paths:
+          - /info
+        methods:
+          - GET
+        strip_path: false
+        plugins:
+          - name: jwt
+            config:
+              secret_is_base64: false
+              claims_to_verify:
+                - exp
+              key_claim_name: iss
+              header_names:
+                - authorization
+
+
+consumers:
+  - username: gateway-client
+    custom_id: gateway-client-id
+
+jwt_secrets:
+  - consumer: gateway-client
+    key: InstrumentePentruDezvoltareaProgramelorTM
+    secret: InstrumentePentruDezvoltareaProgramelorTM
+    algorithm: HS256
